@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buildkite Pipeline Explorer: Buildkite in VS Code</title>
+<meta name="description" content="Browse, monitor and trigger your Buildkite pipelines without leaving VS Code. Free, open source, MIT.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buildkite Pipeline Explorer: Buildkite in VS Code">
+<meta property="og:description" content="Browse, monitor and trigger your Buildkite pipelines without leaving VS Code. Free, open source, MIT.">
+<meta property="og:url" content="https://linkrjr.github.io/buildkite-vscode-plugin/">
+<meta property="og:image" content="https://linkrjr.github.io/buildkite-vscode-plugin/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buildkite Pipeline Explorer, a VS Code extension to browse, monitor and trigger Buildkite pipelines.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1B2A33"/><g transform="translate(12 12) scale(0.78) translate(-12 -12)"><path fill="#3EE6A0" d="M12 2.5 20 7l-8 4.5L4 7z"/><path fill="#14CC80" d="M4 9.6l7 3.9v8L4 17.6z"/><path fill="#0E9960" d="M13 13.5l7-3.9v8L13 21.5z"/></g></svg>
+      <span>Buildkite Pipeline Explorer</span>
+    </a>
+    <a class="gh" href="https://github.com/linkrjr/buildkite-vscode-plugin">GitHub</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <svg class="hero-icon" width="88" height="88" viewBox="0 0 24 24" role="img" aria-label="Buildkite Pipeline Explorer icon"><rect width="24" height="24" rx="5" fill="#1B2A33"/><g transform="translate(12 12) scale(0.78) translate(-12 -12)"><path fill="#3EE6A0" d="M12 2.5 20 7l-8 4.5L4 7z"/><path fill="#14CC80" d="M4 9.6l7 3.9v8L4 17.6z"/><path fill="#0E9960" d="M13 13.5l7-3.9v8L13 21.5z"/></g></svg>
+      <h1 id="hero-title">Buildkite <span>Pipeline Explorer</span></h1>
+      <p class="tagline">Browse, monitor and trigger your Buildkite pipelines without leaving VS Code.</p>
+      <div class="actions">
+        <a class="btn pri" href="https://marketplace.visualstudio.com/items?itemName=linkrjr.buildkite-pipeline-explorer"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v9m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install from VS Code Marketplace</a>
+        <div class="row">
+          <a class="btn sec" href="https://open-vsx.org/extension/linkrjr/buildkite-pipeline-explorer">Open VSX</a>
+          <a class="btn sec" href="https://github.com/linkrjr/buildkite-vscode-plugin/releases/latest">Download .vsix</a>
+        </div>
+      </div>
+      <p class="fine">MIT licensed &middot; no telemetry &middot; no JavaScript</p>
+    </div>
+    <div class="viz" aria-hidden="true">
+      <svg class="xm" width="420" height="420" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 22.6L22.4 16.6 12 10.6 1.6 16.6z" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".12" stroke-dasharray=".5 .4"/>
+        <g class="b3" transform="translate(0 -1.3)"><path fill="#3EE6A0" d="M12 2.5 20 7l-8 4.5L4 7z"/></g>
+        <g class="b1" transform="translate(-1 .6)"><path fill="#14CC80" d="M4 9.6l7 3.9v8L4 17.6z"/></g>
+        <g class="b2" transform="translate(1 .6)"><path fill="#0E9960" d="M13 13.5l7-3.9v8L13 21.5z"/></g>
+      </svg>
+      <span class="chip c1"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#14CC80"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#0D161B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>#1042 passed</span>
+      <span class="chip c2"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="6" fill="none" stroke="#3B9EFF" stroke-opacity=".3" stroke-width="2"/><path d="M8 2a6 6 0 0 1 6 6" fill="none" stroke="#3B9EFF" stroke-width="2" stroke-linecap="round"/></svg>#1043 running</span>
+      <span class="chip c3"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#E5484D"/><path d="M5.5 5.5l5 5m0-5l-5 5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>#1041 failed</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="shots-title">
+  <div class="wrap sec-pad">
+    <div class="eyebrow">&#9656; screenshots</div>
+    <h2 id="shots-title">Your builds, right in the sidebar</h2>
+    <p class="lede">The Activity Bar view lists the current project and every pipeline you can access. Click a build to open its page in an editor tab.</p>
+    <div class="shots">
+      <figure class="side">
+        <div class="shot"><img src="screenshots/sidebar.png" width="920" height="1060" alt="Buildkite sidebar in VS Code listing the Current project and My Pipelines sections with build rows showing passed, running, failed and canceled status icons."></div>
+        <figcaption>Sidebar: Current project and My Pipelines with build rows.</figcaption>
+      </figure>
+      <figure class="main">
+        <div class="shot"><img src="screenshots/build-page.png" width="1468" height="854" alt="Build page for web-app build 1043 in a VS Code editor tab, with a Running badge, branch, commit and author, and a list of five jobs with their status, duration and exit code."></div>
+        <figcaption>Build page: header, job list with durations and exit codes, live refresh while the build runs. Sample data.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="features-title">
+  <div class="wrap sec-pad">
+    <div class="feat">
+      <div>
+        <div class="eyebrow">&#9656; features</div>
+        <h2 id="features-title">From token to running build in one view</h2>
+        <p class="lede">Five things the extension does, each one a click away.</p>
+      </div>
+      <ol class="rail">
+        <li class="step"><span class="node"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="job">connect</div><h3>Connect with a user token</h3><p>Paste a Buildkite user token, then choose an authorized organization. Replace the token, change organization or disconnect from the <code class="mono">...</code> menu.</p><span class="meta">SecretStorage</span></div></li>
+        <li class="step"><span class="node"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="job">current-project</div><h3>Current project</h3><p>Lists the 20 most recent builds of the pipeline whose repository matches your workspace folder's <code class="mono">origin</code> remote. If none matches, a muted row says why.</p><span class="meta">20 builds</span></div></li>
+        <li class="step"><span class="node"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="job">my-pipelines</div><h3>My Pipelines, with search and load more</h3><p>Every accessible pipeline, alphabetical, 50 at a time with a Load more row. Search narrows the list, and your current project's pipeline is marked with a star.</p><span class="meta">50 per page</span></div></li>
+        <li class="step"><span class="node"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="job">trigger</div><h3>Trigger a build</h3><p>Choose a branch (pre-filled from your current Git branch), add an optional message and <code class="mono">KEY=value</code> environment variables, then review a confirmation with masked values.</p><span class="meta">confirm first</span></div></li>
+        <li class="step"><span class="node"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="job">build-page</div><h3>Build page with live refresh</h3><p>Status, branch, commit, author and every job with duration and exit code. Unfinished builds refresh every 10 seconds while the tab is visible.</p><span class="meta">10s refresh</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="security-title">
+  <div class="wrap sec-tight">
+    <div class="panel">
+      <div>
+        <div class="eyebrow">&#9656; security</div>
+        <h2 id="security-title">Your token stays in VS Code SecretStorage</h2>
+        <p class="lede">Read this before you connect. Five facts, no fine print.</p>
+        <a href="https://github.com/linkrjr/buildkite-vscode-plugin#security-model">Read the full security model <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8 5H5v10h10v-3M11 4h5v5m0-5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <ul class="checks">
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Token in SecretStorage only</b><span>Your user token is stored exclusively in VS Code SecretStorage.</span></div></li>
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Data stays in memory</b><span>Buildkite response data is held in memory for the current VS Code session.</span></div></li>
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Environment values are masked</b><span>Masked before confirmation, sent only in the build-creation request, then discarded.</span></div></li>
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>No secrets in logs, files or telemetry</b><span>No logs, settings, files, terminals, telemetry or diagnostics containing tokens or environment values.</span></div></li>
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Build page loads no remote content</b><span>No remote scripts, styles, fonts or images, and it never receives your token.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="start-title">
+  <div class="wrap sec-pad">
+    <div class="eyebrow">&#9656; get started</div>
+    <h2 id="start-title">Up and running in three steps</h2>
+    <ol class="start">
+      <li class="card"><div class="num" aria-hidden="true">1</div><h3>Install</h3><p>Install from the VS Code Marketplace or Open VSX, or download the .vsix from GitHub Releases.</p></li>
+      <li class="card"><div class="num" aria-hidden="true">2</div><h3>Open Buildkite</h3><p>Click the Buildkite icon in the Activity Bar to open the view.</p></li>
+      <li class="card"><div class="num" aria-hidden="true">3</div><h3>Connect</h3><p>Choose Connect Buildkite, paste a user API token and pick an organization.</p><a class="lnk" href="https://buildkite.com/user/api-access-tokens">Create a token on Buildkite</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1B2A33"/><g transform="translate(12 12) scale(0.78) translate(-12 -12)"><path fill="#3EE6A0" d="M12 2.5 20 7l-8 4.5L4 7z"/><path fill="#14CC80" d="M4 9.6l7 3.9v8L4 17.6z"/><path fill="#0E9960" d="M13 13.5l7-3.9v8L13 21.5z"/></g></svg>
+      <span>Buildkite Pipeline Explorer</span>
+    </div>
+    <div class="links">
+      <a href="https://github.com/linkrjr/buildkite-vscode-plugin">GitHub repository</a>
+      <a href="https://github.com/linkrjr/buildkite-vscode-plugin/blob/main/LICENSE">MIT licence</a>
+    </div>
+    <p>Not affiliated with Buildkite. No cookies, no trackers.</p>
+  </div>
+</footer>
+
+</body>
+</html>

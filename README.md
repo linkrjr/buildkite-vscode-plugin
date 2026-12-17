@@ -1,5 +1,7 @@
 # Buildkite for VS Code
 
+Website: https://linkrjr.github.io/buildkite-vscode-plugin/
+
 This extension adds a Buildkite view to the Activity Bar. Connect with a Buildkite user token, choose an authorized organization, browse its pipelines, monitor the pipeline matching the selected workspace folder's `origin` remote, open a build's details, and trigger an authorized build.
 
 ## Connecting

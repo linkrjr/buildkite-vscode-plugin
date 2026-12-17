@@ -11,6 +11,8 @@ permissions:
   pages: write
   id-token: write
 
+# Let an in-progress Pages deploy finish rather than cancel it, so a newer push
+# cannot leave the site half-published.
 concurrency:
   group: pages
   cancel-in-progress: false
